@@ -1,6 +1,6 @@
 # Serve a static page with Apache and Docker
 
-[![Build and Push Docker Image](https://github.com/Yeswant0106/cloud-native-application/actions/workflows/build-docker-image.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/cloud-native-application/actions/workflows/build-docker-image.yml)
+[![Build and Push Docker Image](https://github.com/Yeswant0106/docker-apache-webserver/actions/workflows/build-docker-image.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/docker-apache-webserver/actions/workflows/build-docker-image.yml)
 
 This example packages [index.html](index.html) in an Apache HTTP Server image. The [Dockerfile](Dockerfile) copies the page into the Apache document root and declares container port 80.
 
@@ -9,8 +9,8 @@ This example packages [index.html](index.html) in an Apache HTTP Server image. T
 Start Docker, then run these commands with Git and the Docker CLI installed.
 
 ```sh
-git clone https://github.com/Yeswant0106/cloud-native-application.git
-cd cloud-native-application
+git clone https://github.com/Yeswant0106/docker-apache-webserver.git
+cd docker-apache-webserver
 docker build -t apache-welcome .
 docker run --rm -p 127.0.0.1:8080:80 apache-welcome
 ```
