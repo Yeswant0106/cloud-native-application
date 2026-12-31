@@ -1,5 +1,7 @@
 # Serve a static page with Apache and Docker
 
+[![Build and Push Docker Image](https://github.com/Yeswant0106/cloud-native-application/actions/workflows/build-docker-image.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/cloud-native-application/actions/workflows/build-docker-image.yml)
+
 This example packages [index.html](index.html) in an Apache HTTP Server image. The [Dockerfile](Dockerfile) copies the page into the Apache document root and declares container port 80.
 
 ## Run locally
