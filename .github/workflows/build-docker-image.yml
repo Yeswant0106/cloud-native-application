@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
 
     # Step 1: Checkout code
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
     # Step 2: Setup Docker Buildx
     - name: Set up Docker Buildx
@@ -37,8 +40,12 @@ jobs:
 
     - name: Check the page over HTTP
       run: |
+        docker run --rm 0252006/myapp:${{ github.sha }} httpd -t
         docker run -d --name welcome -p 127.0.0.1:8080:80 0252006/myapp:${{ github.sha }}
-        curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8080/ | grep -F 'Welcome to My Web App!'
+        curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8080/ -o /tmp/served.html
+        cmp index.html /tmp/served.html
+        grep -F 'Welcome to My Web App!' /tmp/served.html
+        test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/missing.html)" = 404
 
     # Step 5: Push Docker image
     - name: Push Docker image
